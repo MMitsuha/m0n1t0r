@@ -25,6 +25,8 @@ pub async fn get(
     let lock_obj = server.read().await;
     let client = lock_obj.get_client()?;
     let agent = client.get_process_agent().await?;
+    drop(lock_obj);
+    drop(lock_map);
 
     Ok(Json(Response::success(agent.list().await?)?))
 }
