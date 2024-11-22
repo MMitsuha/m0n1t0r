@@ -22,7 +22,7 @@ pub async fn get(
 ) -> WebResult<impl Responder> {
     let (addr, command) = path.into_inner();
     let lock_map = data.read().await;
-    let server = lock_map.get(&addr).ok_or(Error::ClientNotFound)?;
+    let server = lock_map.get(&addr).ok_or(Error::NotFoundError)?;
 
     let lock_obj = server.read().await;
     let client = lock_obj.get_client()?;
@@ -35,8 +35,8 @@ pub async fn get(
     let mut stdin_tx = stdin_tx.into_inner().await?;
     let mut stdout_rx = stdout_rx.into_inner().await?;
     let mut stderr_rx = stderr_rx.into_inner().await?;
-
     let (response, mut session, mut stream) = actix_ws::handle(&req, body)?;
+
     task::spawn_local(async move {
         loop {
             select! {
@@ -50,7 +50,6 @@ pub async fn get(
                 msg = stderr_rx.recv() => session.text(String::from_utf8_lossy(msg?.ok_or(anyhow!("channel closed"))?.chunk()).to_string()).await?,
                 _ = stdin_tx.closed() => break,
                 _ = canceller.cancelled() => break,
-
             }
         }
         session.close(None).await?;
