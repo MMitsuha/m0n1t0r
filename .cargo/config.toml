@@ -6,3 +6,4 @@ xtask = "run --package xtask --bin xtask --"
 CARGO_WORKSPACE_DIR = { value = "", relative = true }
 M0N1T0R_DOMAIN = "localhost"
 M0N1T0R_ORG = "K and A Ltd"
+M0N1T0R_SECRET = ""
