@@ -1,0 +1,7 @@
+conn_addr = "0.0.0.0:27853"
+api_addr = "0.0.0.0:10801"
+key = "certs/end.key"
+cert = "certs/end.crt"
+use_https = false
+log_level = "debug"
+secret = ""

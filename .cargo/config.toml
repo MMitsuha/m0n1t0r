@@ -10,7 +10,6 @@ M0N1T0R_LOCALITY = "ShangHai"
 M0N1T0R_DOMAIN = "localhost"
 M0N1T0R_ORG = "K and A Ltd"
 M0N1T0R_UNIT = "."
-M0N1T0R_SECRET = ""
 
 [target.'cfg(all(target_os="windows", target_env="msvc"))']
 rustflags = [
