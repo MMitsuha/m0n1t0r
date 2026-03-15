@@ -1,7 +1,14 @@
-conn_addr = "0.0.0.0:27853"
-api_addr = "0.0.0.0:10801"
-key = "certs/end.key"
-cert = "certs/end.crt"
-use_https = false
+[general]
 log_level = "debug"
 secret = ""
+
+[conn]
+addr = "0.0.0.0:27853"
+
+[api]
+addr = "0.0.0.0:10801"
+use_https = false
+
+[tls]
+key = "certs/end.key"
+cert = "certs/end.crt"
