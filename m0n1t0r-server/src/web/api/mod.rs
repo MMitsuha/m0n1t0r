@@ -37,7 +37,16 @@ impl From<&crate::Config> for Config {
 }
 
 pub async fn run(config: &Config, server_map: Arc<RwLock<ServerMap>>) -> Result<()> {
-    let secret = config.secret.clone();
+    let key = if config.secret.is_empty() {
+        Key::generate()
+    } else {
+        let secret = config.secret.replace('-', "");
+        anyhow::ensure!(
+            secret.len() >= 64,
+            "general.secret needs at least 64 bytes excluding hyphens"
+        );
+        Key::from(secret.as_bytes())
+    };
     let server = HttpServer::new(move || {
         let (path_config, query_config, form_config, multipart_config, json_config) =
             util::extractor_config();
@@ -48,7 +57,7 @@ pub async fn run(config: &Config, server_map: Arc<RwLock<ServerMap>>) -> Result<
             .wrap(IdentityMiddleware::default())
             .wrap(SessionMiddleware::new(
                 CookieSessionStore::default(),
-                Key::from(secret.replace('-', "").as_bytes()),
+                key.clone(),
             ))
             // TODO: restrict origin
             .wrap(Cors::permissive())
