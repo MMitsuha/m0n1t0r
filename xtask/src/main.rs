@@ -97,7 +97,11 @@ fn init_config() -> Result<()> {
     let log_level = prompt("Log level", "debug")?;
     let secret = prompt(
         "Secret (session cookie key)",
-        &uuid::Uuid::new_v4().to_string(),
+        &format!(
+            "{}{}",
+            uuid::Uuid::new_v4().simple(),
+            uuid::Uuid::new_v4().simple()
+        ),
     )?;
 
     println!("\n=== Connection ===");
