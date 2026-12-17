@@ -60,7 +60,7 @@ cargo xtask -i
 
 | Section | Key Fields | Description |
 |---------|-----------|-------------|
-| `[general]` | `log_level`, `secret` | Logging level and session cookie signing key |
+| `[general]` | `log_level`, `secret` | Logging level and session cookie signing key. Leave the key empty for a random key per server start (sessions expire on restart). For persistent sessions, generate a private key with `openssl rand -hex 32` and keep it out of Git. |
 | `[conn]` | `addr` | Client TLS listener address (default: `0.0.0.0:27853`) |
 | `[api]` | `addr`, `use_https` | REST/WebSocket API address (default: `0.0.0.0:10801`) |
 | `[tls]` | `key`, `cert` | Paths to TLS certificate PEM files |
